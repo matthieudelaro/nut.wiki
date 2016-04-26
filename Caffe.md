@@ -1,22 +1,73 @@
-[Caffe](http://caffe.berkeleyvision.org/) is a famous Deep Learning Framework used by numerous data scientists. Unfortunately, Caffe can be hard to compile due to its dependencies, which makes it an ideal use case for Nut. This wiki will show you how to classify handwritten digits with Caffe.
-
-Training a model with Caffe requires several steps: 
-
-1. download sources from GitHub
-2. build Caffe from sources, with or without GPU support
-3. choose a model/neural network defined in a prototxt file
-4. define a solver for this model, with or without GPU support
-5. train the model with caffe, based on solver file, and model prototxt file.
+[TensorFlow](https://www.tensorflow.org/) is a Deep Learning Framework developed by Google. This wiki will show you how to classify handwritten digits with it.
 
 Here is how to do this with Nut ([installation instructions](https://github.com/matthieudelaro/nut#getting-nut)):
 ```bash
-cd examples/caffe    # This folder contains a `nut.yml` file with proper configuration for Caffe
-nut download         # Download Caffe source code, and pull docker image (>2Go : it may take some time)
-nut build-cpu        # Build Caffe
-nut train-cpu        # Train a neural network to classify MNIST dataset
+cd examples/tensorflow  # This folder contains a `nut.yml` file with proper configuration for TensorFlow
+nut train-mnist         # Train a neural network to classify MNIST dataset
 ```
 
-Your model is training :) And if you are used to neural networks, you may notice that it is slow, because we are training on CPU. The good news is: on Linux, you can leverage your GPUs in a docker container. And Nut communicates with `nvidia-docker-plugin` to enable GPUs in your environments. *Due to containers limitation, Docker does not support graphic cards neither on OSX, nor on Windows.*
+You should get the following result:
+```console
+$ nut train-mnist
+I tensorflow/stream_executor/dso_loader.cc:105] successfully opened CUDA library libcublas.so locally
+I tensorflow/stream_executor/dso_loader.cc:105] successfully opened CUDA library libcudnn.so locally
+I tensorflow/stream_executor/dso_loader.cc:105] successfully opened CUDA library libcufft.so locally
+I tensorflow/stream_executor/dso_loader.cc:105] successfully opened CUDA library libcuda.so.1 locally
+I tensorflow/stream_executor/dso_loader.cc:105] successfully opened CUDA library libcurand.so locally
+Extracting data/train-images-idx3-ubyte.gz
+Extracting data/train-labels-idx1-ubyte.gz
+Extracting data/t10k-images-idx3-ubyte.gz
+Extracting data/t10k-labels-idx1-ubyte.gz
+I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:900] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+I tensorflow/core/common_runtime/gpu/gpu_init.cc:102] Found device 0 with properties: 
+name: GeForce GTX TITAN X
+major: 5 minor: 2 memoryClockRate (GHz) 1.076
+pciBusID 0000:01:00.0
+Total memory: 12.00GiB
+Free memory: 11.61GiB
+I tensorflow/core/common_runtime/gpu/gpu_init.cc:126] DMA: 0 
+I tensorflow/core/common_runtime/gpu/gpu_init.cc:136] 0:   Y 
+I tensorflow/core/common_runtime/gpu/gpu_device.cc:717] Creating TensorFlow device (/gpu:0) -> (device: 0, name: GeForce GTX TITAN X, pci bus id: 0000:01:00.0)
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 1.0KiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 2.0KiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 4.0KiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 8.0KiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 16.0KiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 32.0KiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 64.0KiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 128.0KiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 256.0KiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 512.0KiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 1.00MiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 2.00MiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 4.00MiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 8.00MiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 16.00MiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 32.00MiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 64.00MiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 128.00MiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 256.00MiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 512.00MiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 1.00GiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 2.00GiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 4.00GiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 8.00GiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:51] Creating bin of max chunk size 16.00GiB
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:73] Allocating 11.03GiB bytes.
+I tensorflow/core/common_runtime/gpu/gpu_bfc_allocator.cc:83] GPU 0 memory begins at 0xb06c80000 extends to 0xdc8888b34
+Initialized!
+Step 0 (epoch 0.00), 23.1 ms
+Minibatch loss: 12.054, learning rate: 0.010000
+Minibatch error: 90.6%
+Validation error: 84.6%
+Step 100 (epoch 0.12), 10.3 ms
+Minibatch loss: 3.301, learning rate: 0.010000
+Minibatch error: 4.7%
+Validation error: 7.4%
+...
+```
+
+Congratulations: the neural network is training :) And it will automatically use your GPUs if your environment can support it.
 
 To use the GPUs with Nut, you need to:
 
@@ -25,55 +76,32 @@ To use the GPUs with Nut, you need to:
 3. [install nvidia-docker-plugin](https://github.com/matthieudelaro/nut#support-for-nvidia-docker)
 4. Make sure that `nvidia-docker-plugin` is running when you call Nut. You can check that `curl -s http://0.0.0.0:3476/v1.0/gpu/info` displays information about your graphic card.
 
-Then run Nut:
+Keep in mind that Nut communicates with `nvidia-docker-plugin` to enable GPUs in your environments, so it has to run when you call Nut. Also, due to containers limitation, Docker does not support graphic cards neither on OSX, nor on Windows.
 
-```bash
-cd examples/caffe    # This folder contains a `nut.yml` file with proper configuration for Caffe
-nut download         # Download Caffe source code, and pull docker image (>2Go : it may take some time)
-nut build-gpu        # Build Caffe with GPU support
-nut train-mnist-gpu  # Train a neural network to classify MNIST dataset, on GPU
-```
-
-`download`, `build-cpu`, and `train-mnist-cpu` are macro defined in `nut.yml`:
+`train-mnist` is a macro defined in `nut.yml`:
 ```yml
 syntax_version: "5"
-project_name: caffe
+project_name: tensorflow
 based_on:
-  docker_image: matthieudelaro/work-on-caffe  # this image is pulled automatically from Docker Hub
-container_working_directory: /opt/caffe
+  docker_image: b.gcr.io/tensorflow/tensorflow:latest-devel-gpu  # this image is pulled automatically from Docker Hub
 enable_nvidia_devices: true  # enable GPU support. You can leave it even if you don't have a GPU: you will just get an error message.
+container_working_directory: /nut/tensorflow
 mount:
-  caffe:
-  - ./caffe
-  - /opt/caffe
-  dataset: # if you store your datasets in another folder, add them this way
-  - /path/to/dataset
-  - /dataset
+  main:
+    - .
+    - /nut/tensorflow
 macros:
-  download:
-    usage: download caffe
+  train-mnist:
+    usage: test TensorFlow by training on MNIST dataset
     actions:
-    - git clone https://github.com/BVLC/caffe.git .
-    - cp Makefile.config.example Makefile.config
-  build-cpu:
-    usage: build the project in CPU mode only (set CPU_ONLY from Makefile.config on the fly)
+    - python -m tensorflow.models.image.mnist.convolutional
+  run:
+    usage: start tensorflow interactive session
     actions:
-    - sed -i 's/# CPU_ONLY := 1/CPU_ONLY := 1/' Makefile.config
-    - make all -j8
-    - echo "/opt/caffe/.build_release/lib/" >> /etc/ld.so.conf.d/caffe-ld-so.conf
-    - ldconfig
-  train-mnist-cpu:
-    usage: attemps to train MNIST in CPU mode only (solver_mode in examples/mnist/lenet_solver.prototxt on the fly)
-    actions:
-    - "sed -i 's/solver_mode: GPU/solver_mode: CPU/' examples/mnist/lenet_solver.prototxt"
-    - ./data/mnist/get_mnist.sh
-    - ./examples/mnist/create_mnist.sh
-    - caffe train --solver=examples/mnist/lenet_solver.prototxt
-  # other macros
-  # ...
+    - python -i -c 'import tensorflow as tf; sess = tf.InteractiveSession()'
 ```
 
-If you run `nut` in `examples/caffe`, you will notice that other macros have been defined:
+If you run `nut` in `examples/tensorflow`, you can see the list of all macros that have been defined:
 ```term
 NAME:
    nut - the development environment, containerized
@@ -85,15 +113,8 @@ VERSION:
    0.1.0 dev
    
 COMMANDS:
-   build            macro: build the project
-   build-cpu        macro: build the project in CPU mode only (set CPU_ONLY from Makefile.config on the fly)
-   build-gpu        macro: build the project in GPU mode (unset CPU_ONLY from Makefile.config on the fly)
-   build-pycaffe    macro: build pycaffe
-   download         macro: download caffe
-   test             macro: run the tests
-   test-cpu         macro: run the tests in CPU mode only (set CPU_ONLY from Makefile.config on the fly)
-   test-gpu         macro: run the tests in GPU mode (unset CPU_ONLY from Makefile.config on the fly)
-   train-mnist-cpu  macro: attemps to train MNIST in CPU mode only (solver_mode in examples/mnist/lenet_solver.prototxt on the fly)
-   train-mnist-gpu  macro: attemps to train MNIST in GPU mode (solver_mode in examples/mnist/lenet_solver.prototxt on the fly)
+   run          macro: start tensorflow interactive session
+   train-mnist  macro: test TensorFlow by training on MNIST dataset
 ```
-So you may want to run `nut test-gpu` to test GPU support. You can also define a new macro `train` to train on your own model.
+So you can start a TensorFlow interactive session with `nut run`.
+You can also define a new macro `train` to train your own model.
