@@ -118,3 +118,6 @@ COMMANDS:
 ```
 So you can start a TensorFlow interactive session with `nut run`.
 You can also define a new macro `train` to train your own model.
+
+
+Thanks to containers, you installed TensorFlow and all of its dependencies without messing up with the configuration of your computer. The docker image takes some space on your hard drive though. Good news is: if you don't need Caffe daily, you can simply remove it with `docker rmi b.gcr.io/tensorflow/tensorflow:latest-devel-gpu`. And next time you use Nut for this project, the Docker image will be pulled from Docker Hub automatically.
