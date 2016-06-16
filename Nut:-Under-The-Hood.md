@@ -36,6 +36,9 @@ Most linux graphical applications connect to server X, which renders windows on 
 #### Nvidia devices
 For data scientists, having access to graphic cards is a requirement. Nut consumes [Nvidia Docker Plugin](https://github.com/NVIDIA/nvidia-docker/wiki/Using-nvidia-docker-plugin) REST API to retrieve the list of Nvidia devices. This means that Nvidia Docker daemon must be running when Nut is called.
 
+#### Synchronize timezones
+Docker takes care of synchronizing the clock of the host and of the container. However, the timezone is not taken care of. It's annoying when the container creates files on the host file system, or displays time in logs. So Nut fixes this issue by setting the environment variable $TZ to "UTC-09:00" (for example).
+See http://www.cyberciti.biz/faq/linux-unix-set-tz-environment-variable/ for details about $TZ.
 
 #### .nut/
 Nut stores some information in `.nut` folder, next to `nut.yml`. Right now, the only thing that are stored are the environments that `nut.yml` overrides (using `based_on` parameter). If the configuration is based from a Git repository, that the configuration from the repo will be downloaded and saved to `.nut/environments/name/of/the/repot/nut.yml`.
