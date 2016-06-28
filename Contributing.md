@@ -55,3 +55,24 @@ In this configuration, `nut build` will not be affected by `nut.override.yml`, a
 nut dev
 nut --extend-macro=dev --exec='echo Run some quick tests.'
 ```
+
+## Releasing
+
+The branch *manualbuild* contains a folder ./release/, which holds binaries for common platforms. Those binaries are shipped in [nut-bin NPM package](https://github.com/RnbWd/nut-bin).
+The best way to update those files is to switch to the branch *manualbuild*, and to call `nut release`. This macro will insert the date and the ID of the commit into the source code, compile to the release folder, and then restore the original source code.
+
+This gives a nice helper:
+```bash
+$ nut
+NAME:
+   nut - the development environment, containerized
+
+USAGE:
+   nut [global options] command [command options] [arguments...]
+   
+VERSION:
+   0.1.4 dev. Build from commit 41cf72f12648a67088079dc54dc28c492a90c12f, at 04h39min17sec on 2016/06/28 (PDT)
+   
+COMMANDS:
+...
+```
