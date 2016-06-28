@@ -17,7 +17,7 @@ Nut parses command line arguments using `codegangsta/cli`. Everything happens in
 - start the container with the list of commands defined by the macro, and attach to it, using `fgrehm/go-dockerpty` (right now it's a fork that supports Windows: `matthieudelaro/go-dockerpty`)
 - stop and destroy the container upon task completion
 
-**Note**: Nut does not rely on docker cli. It connect directly to docker host. This means that you can connect to a distant docker host, without ever installing docker on your machine. It also means that each parameter of the configuration has to be translated into a set of options for Docker API.
+**Note**: By default, Nut does not rely on docker cli. It connect directly to docker host. This means that you can connect to a distant docker host, without ever installing docker on your machine. It also means that each parameter of the configuration has to be translated into a set of options for Docker API. However, on Windows, Nut relies on Docker CLI by default (this behavior should be changed). Use flags `--dockerapi` and `--dockercli` to specify which way you wish to target docker.
 
 #### Configuration files
 Nut parses configuration from `nut.yml` in current folder. If none is found, then it looks in parent folders until it reaches the root of the file system. YAML is parsed using [gopkg.in/yaml.v2](https://gopkg.in/yaml.v2.git). Configuration file syntaxes are defined in sub-package [nut/config](../blob/master/config):
